@@ -1,0 +1,39 @@
+{
+  "name": "edge-gtm",
+  "version": "1.0.0",
+  "description": "Run server-side Google Tag Manager (sGTM) on Cloudflare Workers for $0–$5/month with built-in first-party cookie rewriting to defeat Safari ITP.",
+  "keywords": [
+    "cloudflare-workers",
+    "server-side-gtm",
+    "sgtm",
+    "google-tag-manager",
+    "edge",
+    "serverless",
+    "itp",
+    "first-party-cookie",
+    "martech",
+    "analytics"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "wrangler deploy",
+    "deploy:production": "wrangler deploy --env production",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240605.0",
+    "typescript": "^5.4.5",
+    "wrangler": "^3.60.0"
+  }
+}

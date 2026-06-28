@@ -1,0 +1,33 @@
+# ============================================================================
+#  EdgeGTM — local development variables (example)
+# ============================================================================
+#  Copy this file to `.dev.vars` and fill in real values for `wrangler dev`.
+#  `.dev.vars` is git-ignored and is the local equivalent of secrets + vars.
+#
+#    cp .dev.vars.example .dev.vars
+#
+#  For PRODUCTION secrets, do NOT use this file — use:
+#    wrangler secret put <NAME>
+# ============================================================================
+
+# Upstream server-side GTM container (scheme + host only, no trailing slash).
+GTM_CONTAINER_URL="https://your-sgtm-container.run.app"
+
+# Registrable domain for first-party cookies (leading dot enables subdomains).
+COOKIE_DOMAIN=".yourdomain.com"
+
+# Identity-cookie lifetime in days (defaults to 400 if omitted).
+COOKIE_MAX_AGE_DAYS="400"
+
+# Value from GTM > Container > Preview, to keep Preview/Debug mode working.
+# Leave empty in normal local runs.
+GTM_PREVIEW_HEADER=""
+
+# Extra comma-separated path prefixes to proxy, on top of the defaults.
+EXTRA_PROXY_PATHS=""
+
+# "true" forwards the original client IP upstream; "false" strips it.
+FORWARD_CLIENT_IP="true"
+
+# debug | info | warn | error
+LOG_LEVEL="debug"

@@ -1,0 +1,88 @@
+#:schema node_modules/wrangler/config-schema.json
+
+# ============================================================================
+#  EdgeGTM — Cloudflare Workers configuration
+# ============================================================================
+#  Run server-side Google Tag Manager (sGTM) on the Cloudflare edge.
+#  Point GTM_CONTAINER_URL at your real sGTM container (the GCP/Cloud Run
+#  "tagging server" URL, or any backend that speaks the sGTM protocol) and
+#  this Worker becomes its first-party, ITP-proof front door.
+# ============================================================================
+
+name = "edge-gtm"
+main = "src/index.ts"
+compatibility_date = "2024-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Keep the bundle lean and observable. Workers free plan includes 100k
+# requests/day; the $5/mo Paid plan lifts that to 10M requests/mo.
+workers_dev = true
+minify = true
+
+[observability]
+enabled = true
+
+# ----------------------------------------------------------------------------
+#  Default / staging variables
+# ----------------------------------------------------------------------------
+#  These are PUBLIC (visible in the dashboard). Never put secrets here —
+#  use `wrangler secret put <NAME>` for anything sensitive.
+# ----------------------------------------------------------------------------
+[vars]
+# The upstream server-side GTM container the Worker proxies to.
+# Example: "https://sgtm.example.com" or a Cloud Run URL.
+# IMPORTANT: scheme + host only, no trailing slash, no path.
+GTM_CONTAINER_URL = "https://sgtm.example.com"
+
+# The value GTM expects in the `X-Gtm-Server-Preview` header so that
+# Preview/Debug mode in the Tag Manager UI keeps working through the proxy.
+# Leave empty in production. Copy it from: GTM > Container > Preview.
+GTM_PREVIEW_HEADER = ""
+
+# The apex/registrable domain that all rewritten first-party cookies are
+# pinned to (leading dot enables subdomain sharing). Set this to YOUR site's
+# registrable domain, e.g. ".example.com".
+COOKIE_DOMAIN = ".example.com"
+
+# Default lifetime (in days) applied to identity cookies (FPID/FPLC/etc.)
+# whose upstream Max-Age/Expires is missing or shorter than this. ITP caps
+# script-set cookies at 7 days, which is exactly why we set them server-side.
+COOKIE_MAX_AGE_DAYS = "400"
+
+# Comma-separated extra path prefixes to treat as sGTM endpoints, on top of
+# the built-in defaults (/g/collect, /gtag/js, /gtm.js, /j/collect, ...).
+# Leave empty to use defaults only.
+EXTRA_PROXY_PATHS = ""
+
+# "true" forwards the original client IP to the upstream via X-Forwarded-For
+# so sGTM geo/IP enrichment stays accurate. "false" strips it for privacy.
+FORWARD_CLIENT_IP = "true"
+
+# Log level for structured edge logs: "debug" | "info" | "warn" | "error".
+LOG_LEVEL = "info"
+
+# ----------------------------------------------------------------------------
+#  Production environment
+# ----------------------------------------------------------------------------
+#  Deploy with:  npm run deploy:production
+# ----------------------------------------------------------------------------
+[env.production]
+name = "edge-gtm-production"
+
+[env.production.observability]
+enabled = true
+
+[env.production.vars]
+GTM_CONTAINER_URL = "https://sgtm.example.com"
+GTM_PREVIEW_HEADER = ""
+COOKIE_DOMAIN = ".example.com"
+COOKIE_MAX_AGE_DAYS = "400"
+EXTRA_PROXY_PATHS = ""
+FORWARD_CLIENT_IP = "true"
+LOG_LEVEL = "warn"
+
+# Map your custom hostname here so the Worker serves as a true first-party
+# origin (e.g. https://sgtm.example.com/...). Requires the zone in Cloudflare.
+# [[env.production.routes]]
+# pattern = "sgtm.example.com/*"
+# zone_name = "example.com"
