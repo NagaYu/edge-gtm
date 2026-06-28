@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/your-org/edge-gtm">
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/NagaYu/edge-gtm">
     <img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare Workers" />
   </a>
 </p>
@@ -108,7 +108,7 @@ flowchart LR
 
 ```bash
 # 1. Clone & install
-git clone https://github.com/your-org/edge-gtm.git
+git clone https://github.com/NagaYu/edge-gtm.git
 cd edge-gtm
 npm install
 
