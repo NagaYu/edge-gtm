@@ -29,5 +29,8 @@ jobs:
       - name: Typecheck (strict TypeScript)
         run: npm run typecheck
 
+      - name: Test (vitest)
+        run: npm test
+
       - name: Dry-run build (wrangler bundle)
         run: npm run build

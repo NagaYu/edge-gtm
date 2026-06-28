@@ -14,6 +14,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
   <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-39%20passing-brightgreen.svg" />
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" />
 </p>
 
@@ -168,6 +169,8 @@ Need more? Add them to `EXTRA_PROXY_PATHS`. Anything not on the allowlist return
 
 ```bash
 npm run dev          # wrangler dev — local edge runtime at http://localhost:8787
+npm test             # vitest — cookie rewriting + proxy behavior (39 tests)
+npm run test:watch   # vitest in watch mode
 npm run typecheck    # strict TypeScript, no emit
 npm run tail         # live-stream structured production logs
 ```
@@ -194,12 +197,20 @@ curl -s http://localhost:8787/__edgegtm/health
 ```
 edge-gtm/
 ├── src/
-│   ├── index.ts     # Entry: config parse, path allowlist, proxy, error handling
-│   ├── cookie.ts    # Set-Cookie parsing + first-party / ITP cookie rewriting
-│   └── types.ts     # Env, RuntimeConfig, header denylists, endpoint allowlist
-├── wrangler.toml    # Worker name, compatibility, env vars, routes
-├── tsconfig.json    # Strict TS config targeting the Workers runtime
-├── package.json     # Dev deps + dev/build/deploy scripts
+│   ├── index.ts        # Entry: config parse, path allowlist, proxy, error handling
+│   ├── cookie.ts       # Set-Cookie parsing + first-party / ITP cookie rewriting
+│   └── types.ts        # Env, RuntimeConfig, header denylists, endpoint allowlist
+├── test/
+│   ├── cookie.test.ts  # Cookie parsing/splitting/rewriting (22 tests)
+│   └── proxy.test.ts   # Config parsing + full fetch-handler proxy (17 tests)
+├── .github/workflows/
+│   └── ci.yml          # Typecheck → test → dry-run build on push/PR
+├── wrangler.toml       # Worker name, compatibility, env vars, routes
+├── tsconfig.json       # Strict TS config targeting the Workers runtime
+├── vitest.config.ts    # Test runner config
+├── .dev.vars.example   # Local secrets/vars template (copy to .dev.vars)
+├── package.json        # Dev deps + dev/test/build/deploy scripts
+├── LICENSE             # MIT
 └── README.md
 ```
 
